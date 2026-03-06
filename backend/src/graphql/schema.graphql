@@ -1,0 +1,159 @@
+type User {
+  id: ID!
+  name: String!
+  email: String!
+  avatar: String
+  createdAt: String!
+  wishlists: [Wishlist!]!
+  friends: [User!]!
+}
+
+type Wishlist {
+  id: ID!
+  userId: String!
+  title: String!
+  description: String
+  visibility: Visibility!
+  createdAt: String!
+  updatedAt: String!
+  user: User!
+  items: [WishlistItem!]!
+}
+
+enum Visibility {
+  PRIVATE
+  FRIENDS
+  PUBLIC
+}
+
+type WishlistItem {
+  id: ID!
+  wishlistId: String!
+  productName: String!
+  productUrl: String
+  productImage: String
+  price: Float
+  currency: String!
+  description: String
+  isPurchased: Boolean!
+  isReserved: Boolean!
+  addedBy: String!
+  purchasedBy: String
+  createdAt: String!
+  updatedAt: String!
+  wishlist: Wishlist!
+  adder: User!
+  purchaser: User
+}
+
+type Friendship {
+  id: ID!
+  userId: String!
+  friendId: String!
+  status: FriendshipStatus!
+  createdAt: String!
+  friend: User!
+}
+
+enum FriendshipStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+}
+
+type Activity {
+  id: ID!
+  userId: String!
+  eventType: String!
+  metadata: JSON!
+  createdAt: String!
+  user: User!
+}
+
+scalar JSON
+
+type AuthPayload {
+  accessToken: String!
+  refreshToken: String!
+  user: User!
+}
+
+input SignupInput {
+  name: String!
+  email: String!
+  password: String!
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+input CreateWishlistInput {
+  title: String!
+  description: String
+  visibility: Visibility
+}
+
+input UpdateWishlistInput {
+  title: String
+  description: String
+  visibility: Visibility
+}
+
+input AddItemInput {
+  wishlistId: String!
+  productName: String!
+  productUrl: String
+  productImage: String
+  price: Float
+  currency: String
+  description: String
+}
+
+input ExtractProductInput {
+  url: String!
+}
+
+type ProductMetadata {
+  title: String
+  image: String
+  description: String
+  price: Float
+  currency: String
+}
+
+type Query {
+  me: User!
+  getMyWishlists: [Wishlist!]!
+  getWishlist(id: String!): Wishlist
+  getFriendWishlists: [Wishlist!]!
+  getPublicWishlist(id: String!): Wishlist
+  getMyFriends: [User!]!
+  getPendingFriendRequests: [Friendship!]!
+  getActivityFeed(limit: Int): [Activity!]!
+  searchUsers(query: String!): [User!]!
+  extractProductMetadata(input: ExtractProductInput!): ProductMetadata
+}
+
+type Mutation {
+  signup(input: SignupInput!): AuthPayload!
+  login(input: LoginInput!): AuthPayload!
+  refreshToken(refreshToken: String!): AuthPayload!
+  updateProfile(name: String, avatar: String): User!
+  
+  createWishlist(input: CreateWishlistInput!): Wishlist!
+  updateWishlist(id: String!, input: UpdateWishlistInput!): Wishlist!
+  deleteWishlist(id: String!): Boolean!
+  
+  addItemToWishlist(input: AddItemInput!): WishlistItem!
+  updateItem(id: String!, productName: String, price: Float, description: String): WishlistItem!
+  deleteItem(id: String!): Boolean!
+  markItemPurchased(id: String!): WishlistItem!
+  markItemReserved(id: String!): WishlistItem!
+  
+  sendFriendRequest(friendEmail: String!): Friendship!
+  acceptFriendRequest(friendshipId: String!): Friendship!
+  rejectFriendRequest(friendshipId: String!): Boolean!
+  removeFriend(friendId: String!): Boolean!
+}

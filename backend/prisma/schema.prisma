@@ -1,0 +1,106 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String    @id @default(uuid())
+  name          String
+  email         String    @unique
+  passwordHash  String    @map("password_hash")
+  avatar        String?
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  
+  wishlists     Wishlist[]
+  itemsAdded    WishlistItem[] @relation("ItemAdder")
+  itemsPurchased WishlistItem[] @relation("ItemPurchaser")
+  
+  friendsSent     Friendship[] @relation("FriendshipSender")
+  friendsReceived Friendship[] @relation("FriendshipReceiver")
+  
+  activities    Activity[]
+  
+  @@map("users")
+}
+
+model Wishlist {
+  id          String   @id @default(uuid())
+  userId      String   @map("user_id")
+  title       String
+  description String?
+  visibility  Visibility @default(FRIENDS)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  items       WishlistItem[]
+  
+  @@map("wishlists")
+}
+
+enum Visibility {
+  PRIVATE
+  FRIENDS
+  PUBLIC
+}
+
+model WishlistItem {
+  id            String    @id @default(uuid())
+  wishlistId    String    @map("wishlist_id")
+  productName   String    @map("product_name")
+  productUrl    String?   @map("product_url")
+  productImage  String?   @map("product_image")
+  price         Float?
+  currency      String    @default("USD")
+  description   String?
+  isPurchased   Boolean   @default(false) @map("is_purchased")
+  isReserved    Boolean   @default(false) @map("is_reserved")
+  addedBy       String    @map("added_by")
+  purchasedBy   String?   @map("purchased_by")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
+  
+  wishlist      Wishlist  @relation(fields: [wishlistId], references: [id], onDelete: Cascade)
+  adder         User      @relation("ItemAdder", fields: [addedBy], references: [id])
+  purchaser     User?     @relation("ItemPurchaser", fields: [purchasedBy], references: [id])
+  
+  @@map("wishlist_items")
+}
+
+model Friendship {
+  id          String   @id @default(uuid())
+  userId      String   @map("user_id")
+  friendId    String   @map("friend_id")
+  status      FriendshipStatus @default(PENDING)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  
+  user        User     @relation("FriendshipSender", fields: [userId], references: [id], onDelete: Cascade)
+  friend      User     @relation("FriendshipReceiver", fields: [friendId], references: [id], onDelete: Cascade)
+  
+  @@unique([userId, friendId])
+  @@map("friendships")
+}
+
+enum FriendshipStatus {
+  PENDING
+  ACCEPTED
+  REJECTED
+}
+
+model Activity {
+  id          String   @id @default(uuid())
+  userId      String   @map("user_id")
+  eventType   String   @map("event_type")
+  metadata    Json
+  createdAt   DateTime @default(now()) @map("created_at")
+  
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  
+  @@map("activities")
+}
