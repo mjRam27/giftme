@@ -1,0 +1,185 @@
+{
+  "design_system": {
+    "brand_name": "GiftMe",
+    "theme_strategy": "linear_for_gifts",
+    "emotional_archetype": "ORGANIC & EARTHY (Trust) + VIBRANT PLAY (Social)",
+    "description": "A modern, minimal, professional social gifting platform. Think 'Linear' but for personal connections. High precision, clean lines, but with warm, human touches.",
+    "typography": {
+      "headings": {
+        "font_family": "Manrope",
+        "weights": ["600", "700", "800"],
+        "tracking": "tight",
+        "usage": "Use for all page titles, section headers, and card titles. Do NOT use Inter for headings."
+      },
+      "body": {
+        "font_family": "Inter",
+        "weights": ["400", "500"],
+        "leading": "relaxed",
+        "usage": "Use for all paragraph text, inputs, and UI labels."
+      },
+      "mono": {
+        "font_family": "JetBrains Mono",
+        "usage": "Use for IDs, codes, or technical data display."
+      }
+    },
+    "colors": {
+      "palette": {
+        "primary": {
+          "DEFAULT": "#5A45FF",
+          "hover": "#4C3AE8",
+          "foreground": "#FFFFFF",
+          "description": "Vivid Indigo/Blurple - use for primary actions (Add to Wishlist, Invite)."
+        },
+        "background": {
+          "DEFAULT": "#FFFFFF",
+          "subtle": "#F9FAFB",
+          "dark": "#0F0F11"
+        },
+        "surface": {
+          "DEFAULT": "#FFFFFF",
+          "hover": "#F4F4F5",
+          "active": "#E4E4E7"
+        },
+        "text": {
+          "primary": "#18181B",
+          "secondary": "#71717A",
+          "tertiary": "#A1A1AA"
+        },
+        "border": {
+          "DEFAULT": "#E4E4E7",
+          "subtle": "#F4F4F5",
+          "active": "#D4D4D8"
+        },
+        "status": {
+          "success": "#10B981",
+          "warning": "#F59E0B",
+          "error": "#EF4444",
+          "info": "#3B82F6"
+        },
+        "accent": {
+          "love": "#F43F5E",
+          "gift": "#EC4899",
+          "description": "Use Rose/Pink specifically for 'Like', 'Heart', or 'Gift' interactions to separate them from functional 'Primary' actions."
+        }
+      },
+      "gradients": {
+        "hero_glow": "radial-gradient(circle at 50% 50%, rgba(90, 69, 255, 0.15), rgba(255, 255, 255, 0))"
+      }
+    },
+    "spacing": {
+      "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+      "section_gap": "gap-12 md:gap-20",
+      "component_gap": "gap-4 md:gap-6"
+    },
+    "radius": {
+      "default": "rounded-lg",
+      "card": "rounded-xl",
+      "button": "rounded-full",
+      "input": "rounded-md"
+    },
+    "shadows": {
+      "card": "0 1px 3px rgba(0,0,0,0.05), 0 1px 2px rgba(0,0,0,0.1)",
+      "card_hover": "0 10px 15px -3px rgba(0,0,0,0.05), 0 4px 6px -2px rgba(0,0,0,0.025)",
+      "dropdown": "0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06)",
+      "glow": "0 0 20px rgba(90, 69, 255, 0.3)"
+    }
+  },
+  "layout_strategies": {
+    "dashboard": {
+      "type": "sidebar_layout",
+      "structure": "Fixed sidebar (left), Scrollable content area (right).",
+      "mobile": "Bottom navigation bar or hamburger menu."
+    },
+    "wishlist_grid": {
+      "type": "bento_grid",
+      "rules": "Use a masonry or responsive grid (grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4). Items should not be uniform height - allow content to dictate height or use 'masonry' libraries if possible, otherwise standard grid with aspect-ratio consistency for images."
+    },
+    "product_card": {
+      "style": "minimal_card",
+      "elements": [
+        "Image (aspect-square, object-cover, rounded-t-xl)",
+        "Title (Manrope, bold, truncate)",
+        "Price (Inter, medium, secondary color)",
+        "Action Bar (Heart icon, Reserve button)"
+      ]
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-primary text-primary-foreground hover:bg-primary/90 shadow-sm transition-all duration-200 ease-out hover:scale-[1.02] active:scale-[0.98]",
+      "secondary": "bg-white text-text-primary border border-border hover:bg-surface-hover shadow-sm",
+      "ghost": "hover:bg-surface-hover text-text-secondary hover:text-text-primary",
+      "destructive": "bg-status-error text-white hover:bg-status-error/90"
+    },
+    "inputs": {
+      "default": "bg-white border-border focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-200 placeholder:text-text-tertiary",
+      "error": "border-status-error focus:ring-status-error/20"
+    },
+    "cards": {
+      "default": "bg-white border border-border/60 shadow-card hover:shadow-card_hover transition-shadow duration-300",
+      "interactive": "cursor-pointer hover:border-primary/50"
+    },
+    "navigation": {
+      "sidebar": "w-64 border-r border-border bg-background-subtle h-screen sticky top-0 hidden md:flex flex-col",
+      "navbar": "h-16 border-b border-border bg-white/80 backdrop-blur-md sticky top-0 z-50"
+    }
+  },
+  "visual_assets": {
+    "images": {
+      "hero_social": {
+        "url": "https://images.unsplash.com/photo-1758272133831-510256416378?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1NzZ8MHwxfHNlYXJjaHwzfHxmcmllbmRzJTIwcGFydHklMjByb29mdG9wfGVufDB8fHx8MTc3Mjc1ODExNXww&ixlib=rb-4.1.0&q=85",
+        "alt": "Diverse group of friends sharing moments",
+        "usage": "Landing page hero section background or side image"
+      },
+      "product_tech": {
+        "url": "https://images.unsplash.com/photo-1580236176063-bea7f16aec30?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxOTF8MHwxfHNlYXJjaHwxfHxoZWFkcGhvbmVzJTIwbWluaW1hbHxlbnwwfHx8fDE3NzI3NTgxMTN8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Minimalist White Headphones",
+        "usage": "Demo wishlist item 1"
+      },
+      "product_fashion": {
+        "url": "https://images.unsplash.com/photo-1770029606852-38309868b4ee?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNzl8MHwxfHNlYXJjaHwxfHxzbmVha2VycyUyMHN0dWRpb3xlbnwwfHx8fDE3NzI3NTgxMTR8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Red Sneaker Studio Shot",
+        "usage": "Demo wishlist item 2"
+      },
+      "product_home": {
+        "url": "https://images.unsplash.com/photo-1770991966683-472a770d0ebf?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1OTV8MHwxfHNlYXJjaHwyfHxjb2ZmZWUlMjBtYWtlciUyMG1vZGVybnxlbnwwfHx8fDE3NzI3NTgxMTR8MA&ixlib=rb-4.1.0&q=85",
+        "alt": "Modern Espresso Machine",
+        "usage": "Demo wishlist item 3"
+      },
+      "product_watch": {
+        "url": "https://images.unsplash.com/photo-1546868871-7041f2a55e12?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2OTV8MHwxfHNlYXJjaHwyfHxtaW5pbWFsaXN0JTIwd2F0Y2glMjBwcm9kdWN0fGVufDB8fHx8MTc3Mjc1ODExNnww&ixlib=rb-4.1.0&q=85",
+        "alt": "Apple Watch",
+        "usage": "Demo wishlist item 4"
+      },
+      "user_avatar": {
+        "url": "https://images.unsplash.com/photo-1755190897791-7040dfdb988f?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2MjJ8MHwxfHNlYXJjaHwyfHxkaXZlcnNlJTIwdXNlciUyMHBvcnRyYWl0cyUyMHByb2Zlc3Npb25hbCUyMHNtaWxpbmclMjBjbG9zZSUyMHVwfGVufDB8fHx8MTc3Mjc1ODA5OXww&ixlib=rb-4.1.0&q=85",
+        "alt": "User Avatar",
+        "usage": "Profile placeholder"
+      }
+    },
+    "icons": {
+      "library": "lucide-react",
+      "style": "Stroke width 1.5px or 2px, depending on size. Consistent sizing (w-4 h-4 for small, w-5 h-5 for medium)."
+    }
+  },
+  "micro_interactions": {
+    "hover_lift": "transform hover:-translate-y-1 transition-transform duration-300",
+    "button_press": "active:scale-95 transition-transform",
+    "confetti": "Use 'canvas-confetti' library for 'Gift Reserved' or 'Wishlist Created' success states.",
+    "page_transition": "Use framer-motion <AnimatePresence> with simple fade/slide up (opacity: 0, y: 20 -> opacity: 1, y: 0)."
+  },
+  "accessibility": {
+    "contrast": "Ensure text-gray-500 is not used on white backgrounds for essential text; use text-gray-600 or darker.",
+    "focus_states": "Visible focus rings (ring-2 ring-primary ring-offset-2) on all interactive elements.",
+    "aria_labels": "Required for all icon-only buttons (like 'Heart', 'Share')."
+  },
+  "instructions_to_main_agent": [
+    "1. Setup: Ensure 'lucide-react', 'framer-motion', 'clsx', 'tailwind-merge' are installed.",
+    "2. Fonts: Add 'Manrope' (headings) and 'Inter' (body) via @fontsource or Google Fonts.",
+    "3. Theme: Default to Light Mode. Dark Mode should be 'Zinc' based (#0F0F11 background), not pure black.",
+    "4. Components: Use shadcn/ui primitives but override the default 'radius' to '0.5rem' or '0.75rem' in tailwind config.",
+    "5. Layout: Implement the 'Bento' grid for the dashboard. Don't just stack rows.",
+    "6. Hero: Use the 'hero_social' image with a heavy gradient overlay to ensure text readability.",
+    "7. Critical: Use 'data-testid' on all buttons and inputs."
+  ]
+}
